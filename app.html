@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Trainer Pro</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ========================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================= -->
+
+    <aside class="sidebar">
+
+     <div class="logo">
+    <div class="logo-icon">🎧</div>
+    <div>
+        <h1>Audio Trainer Pro</h1>
+        <span>EQ, Compresión y ADSR</span>
+    </div>
+</div>
+
+        <div class="sidebar-card">
+            <h3>Estadísticas</h3>
+            <div class="stat-row">
+                <span>Aciertos</span>
+                <strong id="texto-marcador">0 / 0</strong>
+            </div>
+            <div class="stat-row">
+                <span>Precisión</span>
+                <strong id="texto-precision">0%</strong>
+            </div>
+            <div class="stat-row">
+                <span>Racha</span>
+                <strong id="texto-racha">0</strong>
+            </div>
+            
+        </div>
+<hr>
+
+<div class="sidebar-card">
+
+    <h3>Usuario</h3>
+
+    <p id="usuarioEmail">
+        No conectado
+    </p>
+
+    <br>
+
+    <button
+        id="logout"
+        class="primary-btn">
+
+        Cerrar sesión
+
+    </button>
+
+</div>
+        <div class="sidebar-card">
+            <h3>Nivel</h3>
+            <div class="level-number">
+                <span id="nivel-usuario">1</span>
+            </div>
+            <div class="xp-bar">
+                <div id="xp-fill"></div>
+            </div>
+            <small id="xp-texto">0 / 100 XP</small>
+        </div>
+
+        <div class="sidebar-card">
+            <h3>Pista actual</h3>
+            <div class="current-track">
+                <span id="texto-pista-actual">Ninguna seleccionada</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ========================= -->
+    <!-- MAIN -->
+    <!-- ========================= -->
+
+    <main class="main">
+
+        <!-- HERO -->
+       <section class="hero">
+    <div>
+        <h2>Entrenamiento Auditivo de Procesamiento de Audio</h2>
+        <p>
+            Aprende a identificar ecualización, compresión y parámetros ADSR
+            mediante ejercicios auditivos interactivos.
+        </p>
+    </div>
+</section>
+        <!-- ========================= -->
+        <!-- BIBLIOTECA -->
+        <!-- ========================= -->
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Biblioteca Musical</h2>
+            </div>
+            <div class="genre-grid">
+
+                <div class="genre-card" data-genero="WhiteNoise">
+                    <button class="genre-btn accordion-btn">
+                        <span class="genre-arrow">›</span>
+                        <span>Ruido Blanco</span>
+                    </button>
+                    <div class="song-list collapsed"></div>
+                </div>
+
+                <div class="genre-card" data-genero="Rock">
+                    <button class="genre-btn accordion-btn">
+                        <span class="genre-arrow">›</span>
+                        <span>Rock</span>
+                    </button>
+                    <div class="song-list collapsed"></div>
+                </div>
+
+                <div class="genre-card" data-genero="Pop">
+                    <button class="genre-btn accordion-btn">
+                        <span class="genre-arrow">›</span>
+                        <span>Pop</span>
+                    </button>
+                    <div class="song-list collapsed"></div>
+                </div>
+
+                <div class="genre-card" data-genero="HipHop">
+                    <button class="genre-btn accordion-btn">
+                        <span class="genre-arrow">›</span>
+                        <span>Hip Hop</span>
+                    </button>
+                    <div class="song-list collapsed"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- CARGAR AUDIO -->
+        <!-- ========================= -->
+<div class="upload-box">
+    <label>Cargar archivo de audio</label>
+    <input type="file" id="input-audio" accept="audio/*">
+    <small class="hint-text">Sube un archivo desde tu computadora (mp3, wav, ogg, m4a…) para usarlo en los ejercicios.</small>
+
+    <div class="random-track-box">
+    <label>Pista de entrenamiento</label>
+
+    <button
+        id="btn-pista-aleatoria"
+        class="primary-btn"
+        type="button">
+
+        🎲 Seleccionar pista aleatoria
+
+    </button>
+
+    <small class="hint-text">
+        Selecciona automáticamente una canción disponible de la biblioteca
+        para utilizarla en los ejercicios.
+    </small>
+</div>
+
+        <!-- ========================= -->
+        <!-- RANGO -->
+        <!-- ========================= -->
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Rango de entrenamiento</h2>
+            </div>
+            <div class="tabs">
+                <button class="tab" data-rango="graves" aria-selected="true">Graves</button>
+                <button class="tab" data-rango="medias" aria-selected="false">Medias</button>
+                <button class="tab" data-rango="agudas" aria-selected="false">Agudas</button>
+            </div>
+            <p class="active-range">
+                Rango actual: <strong id="texto-rango-activo">31.5 – 500 Hz</strong>
+            </p>
+        </section>
+
+        <!-- ========================= -->
+        <!-- PESTAÑAS DESPLEGABLES: BANDAS / COMPRESIÓN -->
+        <!-- ========================= -->
+
+        <section class="panel main-tabs-panel">
+            <div class="main-tabs">
+
+                <!-- ===== PESTAÑA: BANDAS DE FRECUENCIA ===== -->
+                <div class="main-tab-card" data-tab="frecuencia">
+
+                    <button class="main-tab-btn">
+                        <span>🎚 Bandas de Frecuencia</span>
+                    </button>
+
+                    <div class="main-tab-content collapsed">
+
+                        <div class="exercise-header">
+                            <h3>Ejercicio de Frecuencia</h3>
+                            <button id="btn-nuevo-ejercicio" class="primary-btn" disabled>Nuevo ejercicio</button>
+                        </div>
+
+                        <div class="mode-toggle" data-group="eq">
+                            <button class="mode-btn active" data-modo="corte">Recortar (−)</button>
+                            <button class="mode-btn" data-modo="suma">Realzar (+)</button>
+                        </div>
+
+                        <div class="mode-toggle" data-group="eq-intensidad">
+                            <button class="mode-btn active" data-intensidad="12">12 dB</button>
+                            <button class="mode-btn" data-intensidad="6">6 dB</button>
+                            <button class="mode-btn" data-intensidad="3">3 dB</button>
+                        </div>
+
+                        <div class="question" id="pregunta-eq">¿Qué banda fue recortada?</div>
+                        <div class="options">
+                            <button class="opcion freq-opcion" data-index="0" disabled>—</button>
+                            <button class="opcion freq-opcion" data-index="1" disabled>—</button>
+                            <button class="opcion freq-opcion" data-index="2" disabled>—</button>
+                        </div>
+                        <div id="texto-resultado" class="result-box">Esperando ejercicio...</div>
+
+                        <div id="explicacion-eq" class="explicacion-card hidden">
+                            <button class="explicacion-btn">
+                                <span class="explicacion-arrow">›</span>
+                                <span>Ver explicación</span>
+                            </button>
+                            <div class="explicacion-content collapsed">
+                                <p id="explicacion-eq-texto"></p>
+                            </div>
+                        </div>
+
+
+                        <!-- REPRODUCTOR INDEPENDIENTE — Bandas de Frecuencia -->
+                        <div class="player mini-player" data-player="eq">
+                            <button class="js-play-btn play-btn" disabled>▶</button>
+                            <button class="js-bypass-btn bypass-btn" disabled>Bypass</button>
+                            <div class="player-info">
+                                <div class="progress js-barra-progreso" title="Haz clic para saltar a esa posición">
+                                    <div class="js-barra-relleno progress-fill"></div>
+                                    <div class="js-barra-cursor progress-cursor"></div>
+                                </div>
+                                <div class="player-time">
+                                    <span class="js-texto-tiempo">00:00 / 00:00</span>
+                                </div>
+                                <div class="vu-meter">
+                                    <div class="js-vu-mascara vu-mask"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- EQ VISUAL — PARAMÉTRICO -->
+                        <div id="modulo-eq" class="eq-panel bloqueado">
+
+                            <div class="eq-top">
+                                <h2>Visualizador EQ Paramétrico</h2>
+                                <div class="eq-top-right">
+                                    <button id="btn-lock-eq" class="lock-btn" disabled title="Bloqueado en la frecuencia del ejercicio — pulsa para mover libremente">
+                                        <svg id="icon-lock-closed" class="lock-icon" viewBox="0 0 24 24">
+                                            <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                                            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                                        </svg>
+                                        <svg id="icon-lock-open" class="lock-icon hidden" viewBox="0 0 24 24">
+                                            <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                                            <path d="M8 11V7a4 4 0 0 1 7.4-2"></path>
+                                        </svg>
+                                    </button>
+                                    <span id="estado-eq">Bloqueado</span>
+                                </div>
+                            </div>
+
+                            <div class="eq-wrapper">
+
+                                <svg class="eq-svg" id="eq-svg-el" viewBox="0 0 1200 450" style="cursor:default;">
+                                    <g id="eq-grid"></g>
+                                    <path id="curva-eq" d=""></path>
+                                    <circle id="punto-eq" cx="600" cy="225" r="10" style="cursor:move;"></circle>
+                                </svg>
+
+                                <div class="eq-labels">
+                                    <span>31</span>
+                                    <span>63</span>
+                                    <span>125</span>
+                                    <span>250</span>
+                                    <span>500</span>
+                                    <span>1k</span>
+                                    <span>2k</span>
+                                    <span>4k</span>
+                                    <span>8k</span>
+                                    <span>16k</span>
+                                </div>
+
+                            </div>
+
+                            <div class="eq-controls">
+                                <input type="range" id="fader-eq" min="-12" max="12" step="0.5" value="-12" disabled>
+                                <div class="eq-readout">
+                                    <span id="eq-banda">Banda: —</span>
+                                    <span id="eq-valor">-12 dB</span>
+                                </div>
+                                <button id="btn-reset-eq" class="secondary-btn" disabled>Restablecer</button>
+                                <small class="hint-text" id="hint-eq">Tras responder: el punto queda fijo en la frecuencia del ejercicio, solo puedes subir/bajar la ganancia. Pulsa el candado 🔓 para moverlo libremente en frecuencia y ganancia.</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ===== PESTAÑA: COMPRESIÓN ===== -->
+                <div class="main-tab-card" data-tab="compresion">
+
+                    <button class="main-tab-btn">
+                        <span>🎛 Compresión</span>
+                    </button>
+
+                    <div class="main-tab-content collapsed">
+
+                        <div class="mode-toggle" data-group="comp">
+                            <button class="mode-btn active" data-compmodo="ratio">Identificar Ratio</button>
+                            <button class="mode-btn" data-compmodo="envolvente">Identificar Parámetro (ADSR)</button>
+                        </div>
+
+                        <!-- BLOQUE RATIO -->
+                        <div id="comp-ratio-block" class="comp-block">
+
+                            <div class="exercise-header">
+                                <span class="question no-margin">¿Qué ratio de compresión se aplicó?</span>
+                                <button id="btn-nuevo-comp" class="primary-btn" disabled>Nuevo ejercicio</button>
+                            </div>
+
+                            <div class="options">
+                                <button class="opcion comp-opcion" disabled>—</button>
+                                <button class="opcion comp-opcion" disabled>—</button>
+                                <button class="opcion comp-opcion" disabled>—</button>
+                                <button class="opcion comp-opcion" disabled>—</button>
+                            </div>
+
+                            <div id="texto-resultado-comp" class="result-box">Carga una pista y pulsa "Nuevo ejercicio".</div>
+
+                            <div id="explicacion-comp" class="explicacion-card hidden">
+                                <button class="explicacion-btn">
+                                    <span class="explicacion-arrow">›</span>
+                                    <span>Ver explicación</span>
+                                </button>
+                                <div class="explicacion-content collapsed">
+                                    <p id="explicacion-comp-texto"></p>
+                                </div>
+                            </div>
+
+
+                            <!-- REPRODUCTOR INDEPENDIENTE — Compresión -->
+                            <div class="player mini-player" data-player="comp">
+                                <button class="js-play-btn play-btn" disabled>▶</button>
+                                <button class="js-bypass-btn bypass-btn" disabled>Bypass</button>
+                                <div class="player-info">
+                                    <div class="progress js-barra-progreso" title="Haz clic para saltar a esa posición">
+                                        <div class="js-barra-relleno progress-fill"></div>
+                                        <div class="js-barra-cursor progress-cursor"></div>
+                                    </div>
+                                    <div class="player-time">
+                                        <span class="js-texto-tiempo">00:00 / 00:00</span>
+                                    </div>
+                                    <div class="vu-meter">
+                                        <div class="js-vu-mascara vu-mask"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="modulo-comp" class="comp-graphic bloqueado">
+                                <div class="comp-graphic-top">
+                                    <span>Transferencia del Compresor</span>
+                                    <span id="estado-comp">Bloqueado</span>
+                                </div>
+                                <div class="comp-wrapper">
+                                    <svg class="comp-svg" id="comp-svg-el" viewBox="0 0 500 500">
+                                        <g id="comp-grid"></g>
+                                        <line id="comp-linea-1a1" x1="60" y1="440" x2="440" y2="60"></line>
+                                        <polyline id="comp-curva" points=""></polyline>
+                                    </svg>
+                                    <div class="knob-wrapper">
+                                        <div id="comp-knob" class="knob bloqueado">
+                                            <div class="knob-indicador"></div>
+                                        </div>
+                                        <span id="comp-knob-valor">Ratio 1:1</span>
+                                        <small class="hint-text">Arrastra el knob (vertical)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- BLOQUE ENVOLVENTE ADSR -->
+     <!-- BLOQUE ENVOLVENTE ADSR -->
+
+<div id="comp-env-block" class="comp-block hidden">
+
+    <div class="exercise-header">
+
+        <h3>Ejercicio de Envolvente ADSR</h3>
+
+        <button
+            id="btn-nuevo-env"
+            class="primary-btn"
+            disabled>
+
+            Nuevo ejercicio
+
+        </button>
+
+    </div>
+
+    <div class="question" id="pregunta-env">
+        Selecciona una pista y genera un ejercicio ADSR.
+    </div>
+
+    <div class="options env-options">
+
+        <button
+            class="opcion env-opcion"
+            data-index="0"
+            disabled>
+            —
+        </button>
+
+        <button
+            class="opcion env-opcion"
+            data-index="1"
+            disabled>
+            —
+        </button>
+
+        <button
+            class="opcion env-opcion"
+            data-index="2"
+            disabled>
+            —
+        </button>
+
+        <button
+            class="opcion env-opcion"
+            data-index="3"
+            disabled>
+            —
+        </button>
+
+    </div>
+
+    <div id="texto-resultado-env" class="result-box">
+        Esperando ejercicio...
+    </div>
+
+    <div id="explicacion-env" class="explicacion-card hidden">
+
+        <button class="explicacion-btn">
+
+            <span class="explicacion-arrow">›</span>
+            <span>Ver explicación</span>
+
+        </button>
+
+        <div class="explicacion-content collapsed">
+            <p id="explicacion-env-texto"></p>
+        </div>
+
+    </div>
+
+    <!-- REPRODUCTOR ADSR — CANCIÓN REAL -->
+
+    <div class="player mini-player" data-player="env">
+
+        <button
+            class="js-play-btn play-btn"
+            disabled>
+            ▶
+        </button>
+
+        <button
+            class="js-bypass-btn bypass-btn"
+            disabled>
+            Bypass
+        </button>
+
+        <div class="player-info">
+
+            <div
+                class="progress js-barra-progreso"
+                title="Haz clic para saltar a esa posición">
+
+                <div class="js-barra-relleno progress-fill"></div>
+                <div class="js-barra-cursor progress-cursor"></div>
+
+            </div>
+
+            <div class="player-time">
+
+                <span class="js-texto-tiempo">
+                    00:00 / 00:00
+                </span>
+
+            </div>
+
+            <div class="vu-meter">
+                <div class="js-vu-mascara vu-mask"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <small class="hint-text">
+        Bypass activado reproduce la canción original.
+        Bypass desactivado reproduce la canción con el parámetro ADSR aplicado.
+    </small>
+
+    <!-- VISUALIZADOR ADSR -->
+
+    <div id="modulo-env" class="comp-graphic bloqueado">
+
+        <div class="comp-graphic-top">
+
+            <span>Envolvente ADSR</span>
+            <span id="estado-env">Bloqueado</span>
+
+        </div>
+
+        <svg
+            class="env-svg"
+            id="env-svg-el"
+            viewBox="0 0 700 300">
+
+            <line
+                x1="40"
+                y1="260"
+                x2="660"
+                y2="260"
+                class="eq-grid-center">
+            </line>
+
+            <polyline
+                id="env-curva"
+                points="">
+            </polyline>
+
+        </svg>
+
+        <div class="eq-controls">
+
+            <input
+                type="range"
+                id="fader-env"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                disabled>
+
+            <div class="eq-readout">
+
+                <span id="env-param-label">
+                    Parámetro: —
+                </span>
+
+                <span id="env-param-valor">
+                    —
+                </span>
+
+            </div>
+
+            <small class="hint-text" id="hint-env">
+                Attack, Decay y Release se expresan en milisegundos.
+                Sustain se expresa en decibelios.
+            </small>
+
+            <button
+                id="btn-replay-env"
+                class="secondary-btn"
+                disabled>
+
+                Reproducir ajuste
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

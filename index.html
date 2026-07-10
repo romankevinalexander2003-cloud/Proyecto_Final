@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ear Trainer | Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">
+
+                <div class="logo-circle">
+                    🎧
+                </div>
+
+                <h1>Ear Trainer</h1>
+
+                <p>Entrenamiento Auditivo Profesional</p>
+
+            </div>
+
+    <form id="loginForm">
+
+    <h2>Iniciar Sesión</h2>
+
+    <div class="input-group">
+
+        <label for="email">
+            Correo electrónico
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="correo@ejemplo.com"
+            required>
+
+    </div>
+
+    <div class="input-group">
+
+        <label for="password">
+            Contraseña
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="********"
+            required>
+
+    </div>
+
+    <button
+        type="submit"
+        id="btnLogin">
+
+        Iniciar Sesión
+
+    </button>
+
+</form>
+
+<button
+    id="btnCrearCuenta"
+    class="secondary">
+
+    Crear Cuenta
+
+</button>
+
+            <button
+                id="btnRecuperar"
+                class="link">
+
+                ¿Olvidaste tu contraseña?
+
+            </button>
+
+            <button
+                id="btnReenviarVerificacion"
+                class="link"
+                style="display:none;">
+
+                Reenviar correo de verificación
+
+            </button>
+
+            <p id="mensaje"></p>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="login.js"></script>
+
+</body>
+
+</html>
